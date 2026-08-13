@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Amazon Collector</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      width: 400px;
+      margin: 0;
+      padding: 18px;
+      font-family: Arial, sans-serif;
+      background-color: #f5f5f5;
+      color: #222;
+    }
+
+    h1 {
+      margin-top: 0;
+      font-size: 21px;
+    }
+
+    h2 {
+      margin-top: 24px;
+      font-size: 17px;
+    }
+
+    button {
+      width: 100%;
+      padding: 11px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    #captureButton,
+    #saveButton {
+      background-color: #ff9900;
+      color: #111;
+    }
+
+    #exportButton {
+      background-color: #232f3e;
+      color: white;
+    }
+
+    #clearButton {
+      background-color: #b3261e;
+      color: white;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      margin-top: 4px;
+      margin-bottom: 10px;
+      padding: 8px;
+      border: 1px solid #bbb;
+      border-radius: 5px;
+    }
+
+    label {
+      display: block;
+      margin-top: 8px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    #preview {
+      display: none;
+      margin-top: 15px;
+      padding: 12px;
+      background-color: white;
+      border: 1px solid #ddd;
+      border-radius: 7px;
+    }
+
+    #productImage {
+      display: block;
+      width: 130px;
+      height: 130px;
+      margin: 0 auto 12px;
+      object-fit: contain;
+    }
+
+    #message {
+      min-height: 18px;
+      font-size: 13px;
+    }
+
+    .success {
+      color: green;
+    }
+
+    .error {
+      color: #b3261e;
+    }
+
+    .queue-item {
+      margin-bottom: 8px;
+      padding: 10px;
+      background-color: white;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+    }
+
+    .queue-title {
+      margin: 0 0 5px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .queue-info {
+      margin: 2px 0;
+      font-size: 12px;
+      color: #555;
+    }
+
+    .remove-button {
+      width: auto;
+      padding: 6px 9px;
+      background-color: #eee;
+      color: #b3261e;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Amazon Product Collector</h1>
+
+  <p>
+    Abra uma página de produto da Amazon e clique abaixo.
+  </p>
+
+  <button id="captureButton">
+    Capturar produto
+  </button>
+
+  <p id="message"></p>
+
+  <section id="preview">
+    <img id="productImage" alt="Imagem do produto">
+
+    <label for="asin">ASIN</label>
+    <input id="asin" type="text" readonly>
+
+    <label for="title">Título</label>
+    <textarea id="title" rows="4"></textarea>
+
+    <label for="price">Preço atual</label>
+    <input id="price" type="number" step="0.01">
+
+    <label for="originalPrice">Preço anterior</label>
+    <input id="originalPrice" type="number" step="0.01">
+
+    <label for="affiliateUrl">Link do SiteStripe</label>
+    <input id="affiliateUrl" type="url" placeholder="https://link.amazon/...">
+
+    <label for="category">Categoria</label>
+    <input id="category" type="text" placeholder="Eletrônicos">
+
+    <button id="saveButton">
+      Adicionar à fila
+    </button>
+  </section>
+
+  <h2>
+    Fila: <span id="queueCount">0</span>
+  </h2>
+
+  <div id="queueList"></div>
+
+  <button id="exportButton">
+    Gerar JSON
+  </button>
+
+  <button id="clearButton">
+    Limpar fila
+  </button>
+
+  <script src="popup.js"></script>
+</body>
+</html>
