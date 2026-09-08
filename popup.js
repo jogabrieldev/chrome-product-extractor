@@ -179,9 +179,7 @@ async function saveProduct() {
       destination: null,
       evolutionInstance: null,
       source: "browser_extension",
-      status: "pending",
       collectedAt:capturedProduct.collectedAt,
-      createdAt:new Date().toISOString()
     };
 
     const result = await chrome.storage.local.get({
