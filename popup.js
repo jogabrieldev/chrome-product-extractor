@@ -318,8 +318,6 @@ async function exportJson() {
       destination: product.destination || "5562999028351",
       evolutionInstance: product.evolutionInstance || null,
       source: "manual",
-      status: product.status || "pending",
-      createdAt: product.createdAt || new Date().toISOString()
     }));
 
     const json = JSON.stringify(products, null, 2);
