@@ -34,6 +34,9 @@ const affiliateUrlInput =
 const categoryInput =
   document.querySelector("#category");
 
+const cupomInput =
+  document.querySelector("#CupomDst");
+
 const productImage =
   document.querySelector("#productImage");
 
@@ -179,6 +182,7 @@ async function saveProduct() {
       destination: null,
       evolutionInstance: null,
       source: "browser_extension",
+      cupom: cupomInput.value.toLowerCase().trim() || null,
       collectedAt:capturedProduct.collectedAt,
     };
 
@@ -318,6 +322,7 @@ async function exportJson() {
       destination: product.destination || "5562999028351",
       evolutionInstance: product.evolutionInstance || null,
       source: "manual",
+      cupom:product.cupom || null
     }));
 
     const json = JSON.stringify(products, null, 2);
@@ -377,8 +382,7 @@ function mapAvailability(text) {
     return "UNKNOWN";
   }
 
-  const normalized =
-    text.toLowerCase();
+  const normalized = text.toLowerCase();
 
   if (normalized.includes("em estoque") || normalized.includes("disponível")) {
     return "MANUALLY_VERIFIED";
